@@ -40,3 +40,11 @@ model Order {
   product Product @relation(fields: [productId],references: [id])
 
 }
+
+model transaction {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  points Int @default(0)
+  createAt DateTime @default(now())
+}

@@ -7,6 +7,7 @@ async function main() {
     await prisma.order.deleteMany();
     await prisma.product.deleteMany();
     await prisma.user.deleteMany();
+     await prisma.transaction.deleteMany();
 
     // create Users
     const user = await prisma.user.createMany({
@@ -27,6 +28,15 @@ async function main() {
         ]
     });
 
+    const transactions = await prisma.transaction.createMany({
+        data: [
+            {name: "Alya", email: "Alya@gmail.com", points:2000},
+            {name: "Alisa", email: "Alisa@gmail.com", points:1500},
+            {name: "Nara", email: "Nara@gmail.com", points:1000},
+            {name: "Cyraa", email: "Cyraa@gmail.com", points:500},            
+        ]
+    });
+
     // create Orders
     await prisma.order.createMany({
         data:[
@@ -36,6 +46,8 @@ async function main() {
             {userId:3, productId:4, quantity:4},
         ]
     });
+
+
 }
 
 main()
