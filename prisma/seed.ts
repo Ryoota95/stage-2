@@ -5,6 +5,17 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
+
+   
+    
+    await prisma.comment.deleteMany();
+     await prisma.post.deleteMany();
+     await prisma.category.deleteMany();
+     await prisma.stock.deleteMany();
+    await prisma.product.deleteMany();
+    await prisma.supplier.deleteMany();
+    
+
  const categories = await prisma.category.createMany({
     data: [
       { name: 'Technology' },
@@ -66,6 +77,61 @@ async function main() {
       },
     ]
   })
+
+ const product = await prisma.product.create({
+    data: {
+      name: 'Laptop',
+      price: 1000000,
+      
+    }
+  })  
+
+   const product1 = await prisma.product.create({
+    data: {
+      name: 'handphone',
+      price: 500000,
+      
+    }
+  })  
+
+  const supplier = await prisma.supplier.create({
+    data: {
+      name: 'pt sawit',
+    }
+  })  
+
+  const supplier1 = await prisma.supplier.create({
+    data: {
+      name: 'pt sumber jaya',
+    }
+  }) 
+
+  await prisma.stock.createMany({
+    data: [
+      {
+        productId: product.id,
+        supplierId: supplier.id,
+        quantity: 10,
+      },
+      {
+        productId: product.id,
+        supplierId: supplier1.id,
+        quantity: 20,
+      },
+      {
+        productId: product1.id,
+        supplierId: supplier.id,
+        quantity: 5,
+      },
+      {
+        productId: product1.id,
+        supplierId: supplier1.id,
+        quantity: 15,
+      },
+
+    ]
+  })
+
 
   console.log('Seeding selesai!')
 }
