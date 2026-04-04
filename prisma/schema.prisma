@@ -45,6 +45,8 @@ model Product {
   id    Int     @id @default(autoincrement())
   name  String
   price Int
+  supplierId Int?
+  supplier   Supplier? @relation(fields: [supplierId], references: [id])
   stocks Stock[]
   createdAt DateTime @default(now())
 
@@ -53,7 +55,10 @@ model Product {
 model Supplier {
   id    Int     @id @default(autoincrement())
   name  String
+  email String @unique
+  password String
   stocks Stock[]
+  products Product[]
 }
 
 model Stock {

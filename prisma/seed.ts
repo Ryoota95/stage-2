@@ -1,5 +1,5 @@
 
-
+import bcrypt from 'bcrypt';
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
@@ -15,6 +15,8 @@ async function main() {
     await prisma.product.deleteMany();
     await prisma.supplier.deleteMany();
     
+
+    const passwordhash = await bcrypt.hash('123456', 10);
 
  const categories = await prisma.category.createMany({
     data: [
@@ -97,12 +99,17 @@ async function main() {
   const supplier = await prisma.supplier.create({
     data: {
       name: 'pt sawit',
-    }
+      email: 'sawit@example.com',
+      password: passwordhash,
+    },
   })  
 
   const supplier1 = await prisma.supplier.create({
     data: {
       name: 'pt sumber jaya',
+      email: 'sumberjaya@example.com',
+      password: passwordhash,
+
     }
   }) 
 
