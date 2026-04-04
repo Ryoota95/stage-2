@@ -15,12 +15,20 @@ const prisma = new PrismaClient();
             prisma.transaction.findUnique({ where: { id: receiverId } })
         ]);
 
-        if (!sender) throw { status: 404, message: "pengirim tidak ditemukan" };
-        if (!receiver) throw { status: 404, message: "penerima tidak ditemukan" };
+        if (!sender){
+            res.status(404).json({ message: "pengirim tidak ditemukan" });
+            return;
+        };
+        if (!receiver){
+            res.status(404).json({ message: "penerima tidak ditemukan" });
+            return;
+        }
 
         if (sender.points < amount ) {
-            throw { status: 400, message: "point tidak cukup" };
- }
+             res.status(400).json({ message: "point tidak cukup" });                
+          }
+
+          
 
         await prisma.$transaction(async (tx) => {
             await tx.transaction.update({
@@ -31,7 +39,9 @@ const prisma = new PrismaClient();
         await tx.transaction.update({
             where: { id: receiverId },
             data: { points:{increment: amount}}
-        })
+        });
+
+        res.status(200).json({ message: "transfer berhasil" });
     })
 } catch (error) {
   next(error);
