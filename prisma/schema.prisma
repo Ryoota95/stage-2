@@ -45,6 +45,7 @@ model Product {
   id    Int     @id @default(autoincrement())
   name  String
   price Int
+  imageUrl String?
   supplierId Int?
   supplier   Supplier? @relation(fields: [supplierId], references: [id])
   stocks Stock[]

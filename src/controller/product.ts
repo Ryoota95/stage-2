@@ -32,3 +32,14 @@ export const getMyProducts = async (req: AuthRequest, res: Response) => {
 
   res.status(200).json({ data: products });
 };
+
+export const uploadProductImage = async (req: AuthRequest,res: Response) => {const productId = Number(req.body.productId);
+
+  if (!req.file) {return res.status(400).json({message: "file wajib diupload",});}
+
+  const updated = await prisma.product.update({
+    where: { id: productId },data: {imageUrl: req.file.filename,},
+  });
+
+  res.status(200).json({message: "upload berhasil",data: updated,});
+};
