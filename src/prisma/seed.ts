@@ -1,62 +1,67 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
-    // clear old data
-    await prisma.order.deleteMany();
-    await prisma.product.deleteMany();
-    await prisma.user.deleteMany();
-     await prisma.transaction.deleteMany();
+  await prisma.order.deleteMany();
+  await prisma.product.deleteMany();
+  await prisma.user.deleteMany();
+  await prisma.transaction.deleteMany();
 
-    // create Users
-    const user = await prisma.user.createMany({
-        data:[
-            {name: "Alice", email:"alice@gmail.com"},
-            {name: "Ayu", email:"ayu@gmail.com"},
-            {name: "Andini", email:"andini@gmail.com"},
-        ]
-    });
+  const hashedPassword = await bcrypt.hash("123456", 10);
 
-    // create Products
-    const products = await prisma.product.createMany({
-        data:[
-            {name: "Keyboard", price: 350_000, stock:10},
-            {name: "Mouse", price: 30_000, stock:15},
-            {name: "Monitor", price: 700_000, stock:20},
-            {name: "Laptop", price: 8_050_000, stock:5},
-        ]
-    });
+  // create Users
+  await prisma.user.createMany({
+    data: [
+      {
+        name: "Alice",
+        email: "alice@gmail.com",
+        password: hashedPassword,
+        role: "admin"
+      },
+      {
+        name: "Ayu",
+        email: "ayu@gmail.com",
+        password: hashedPassword
+      },
+      {
+        name: "Andini",
+        email: "andini@gmail.com",
+        password: hashedPassword
+      }
+    ]
+  });
 
-    const transactions = await prisma.transaction.createMany({
-        data: [
-            {name: "Alya", email: "Alya@gmail.com", points:2000},
-            {name: "Alisa", email: "Alisa@gmail.com", points:1500},
-            {name: "Nara", email: "Nara@gmail.com", points:1000},
-            {name: "Cyraa", email: "Cyraa@gmail.com", points:500},            
-        ]
-    });
+  // create Products
+  await prisma.product.createMany({
+    data: [
+      { name: "Keyboard", price: 350000, stock: 10 },
+      { name: "Mouse", price: 30000, stock: 15 },
+      { name: "Monitor", price: 700000, stock: 20 },
+      { name: "Laptop", price: 8050000, stock: 5 }
+    ]
+  });
 
-    // create Orders
-    await prisma.order.createMany({
-        data:[
-            {userId:1, productId:1, quantity:2},
-            {userId:1, productId:2, quantity:1},
-            {userId:2, productId:3, quantity:1},
-            {userId:3, productId:4, quantity:4},
-        ]
-    });
-
+  // create Transactions
+  await prisma.transaction.createMany({
+    data: [
+      { name: "Alya", email: "alya@gmail.com", points: 2000 },
+      { name: "Alisa", email: "alisa@gmail.com", points: 1500 },
+      { name: "Nara", email: "nara@gmail.com", points: 1000 },
+      { name: "Cyraa", email: "cyraa@gmail.com", points: 500 }
+    ]
+  });
 
 }
 
 main()
-    .then(()=>{
-        console.log("seeding completed");
-    })
-    .catch((e)=>{
-        console.error(e);
-    })
-    .finally(async()=>{
-        await prisma.$disconnect()
-    })
+  .then(() => {
+    console.log("seeding completed");
+  })
+  .catch((e) => {
+    console.error(e);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
